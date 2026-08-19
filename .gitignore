@@ -30,6 +30,3 @@ winvenv/
 # OS
 .DS_Store
 Thumbs.db
-
-# Docker (build context is controlled via .dockerignore)
-docker-compose.yml
