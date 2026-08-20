@@ -146,6 +146,12 @@ services:
       - traefik.http.routers.alia-backend-nginx.tls.certResolver=letsencrypt
       - traefik.docker.network=dokploy-network
       - traefik.http.services.alia-backend-nginx.loadbalancer.server.port=80
+      # HTTP -> HTTPS redirect (so plain http:// requests return 301, not Traefik 404)
+      - traefik.http.routers.alia-backend-http.rule=Host(`aliabackend.kodevio.com`)
+      - traefik.http.routers.alia-backend-http.entrypoints=web
+      - traefik.http.routers.alia-backend-http.middlewares=redirect-http-to-https
+      - traefik.http.middlewares.redirect-http-to-https.redirectscheme.scheme=https
+      - traefik.http.middlewares.redirect-http-to-https.redirectscheme.permanent=true
 
 volumes:
   postgres_data:
