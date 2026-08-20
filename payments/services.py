@@ -75,6 +75,7 @@ def create_payment_intent(consultation: Consultation, booking_data: dict) -> dic
 
     client = _stripe()
     booking = Booking(**booking_data)
+    booking.consultation = consultation
     booking.status = BookingStatus.PENDING_PAYMENT
     booking.amount = amount
     booking.payment_success = False
