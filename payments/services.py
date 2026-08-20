@@ -23,6 +23,7 @@ class PaymentServiceError(Exception):
 def _stripe():
     if not settings.STRIPE_SECRET_KEY:
         raise PaymentServiceError('Stripe is not configured (missing STRIPE_SECRET_KEY).')
+    stripe.api_key = settings.STRIPE_SECRET_KEY
     return stripe
 
 
